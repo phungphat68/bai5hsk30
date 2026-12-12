@@ -425,70 +425,135 @@
     z-index: 950;
     background: #0f172a;
     color: #f8fafc;
-    padding: 10px 16px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
     border-bottom: 1px solid #1e293b;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     font-size: 13px;
+  }
+  #hsk6MainBar {
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  #hsk6Drawer {
+    display: none;
+    padding: 10px 14px 12px;
+    background: #1e293b;
+    border-top: 1px solid #334155;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #hsk6Drawer.open {
+    display: flex;
   }
   #hsk6UpgradeToolbar select,
   #hsk6UpgradeToolbar button {
     font-family: inherit;
   }
-  /* Move Progress Launcher cleanly above the bottom-right handwriting FAB so it never overlaps the top audio toolbar */
-  #hsk6ProgressLauncher {
-    top: auto !important;
-    bottom: 76px !important;
-    right: 20px !important;
-    z-index: 940 !important;
+  /* Desktop layout (>= 820px) */
+  @media (min-width: 820px) {
+    #hsk6MainBar {
+      padding: 10px 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    #hsk6Drawer {
+      display: flex !important;
+      background: transparent;
+      border-top: none;
+      padding: 0 16px 8px;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    #hsk6ToggleSettingsBtn {
+      display: none !important;
+    }
+    #hsk6CloseDrawerBtn {
+      display: none !important;
+    }
+    #hsk6TipBanner {
+      width: 100%;
+      border-top: 1px solid #1e293b;
+      padding-top: 5px;
+    }
   }
-  #hsk6Dashboard {
-    top: auto !important;
-    bottom: 124px !important;
-    right: 20px !important;
-    max-height: 70vh !important;
-    z-index: 945 !important;
-  }
-  @media (max-width: 600px) {
+  /* Mobile compact layout (< 820px) */
+  @media (max-width: 819px) {
+    #hsk6MainBar {
+      height: 42px;
+      padding: 0 10px;
+    }
+    /* Move progress launcher to bottom-left so it never stacks on top of the write FAB */
     #hsk6ProgressLauncher {
-      bottom: 66px !important;
-      right: 14px !important;
-      font-size: 12px !important;
+      top: auto !important;
+      bottom: 14px !important;
+      left: 10px !important;
+      right: auto !important;
+      font-size: 11px !important;
       padding: 7px 11px !important;
+      z-index: 940 !important;
+      border-radius: 20px !important;
+    }
+    .fab-write {
+      bottom: 14px !important;
+      right: 10px !important;
+      font-size: 11px !important;
+      padding: 7px 12px !important;
+      border-radius: 20px !important;
     }
     #hsk6Dashboard {
-      bottom: 112px !important;
+      top: auto !important;
+      bottom: 58px !important;
+      left: 10px !important;
       right: 10px !important;
+      width: auto !important;
+      max-height: 65vh !important;
+      z-index: 945 !important;
     }
   }
 </style>
 <div id="hsk6UpgradeToolbar">
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-    <strong style="color:#fda4af;">Bản nâng cấp phát âm chuẩn</strong>
-    <span style="color:#64748b;">·</span>
-    <select id="hsk6EngineMode" aria-label="Nguồn phát âm" style="background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:5px 8px;font-size:12px;">
-      <option value="ai">Giọng AI Bản Ngữ (Online)</option>
-      <option value="browser">Giọng Trình Duyệt (Offline)</option>
-    </select>
-    <select id="hsk6VoiceSelect" aria-label="Chọn giọng đọc" style="background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:5px 8px;font-size:12px;max-width:250px;"></select>
-    <span id="hsk6VoiceStatus" style="color:#cbd5e1;font-size:11px;"></span>
+  <div id="hsk6MainBar">
+    <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+      <strong style="color:#fda4af;font-size:12px;white-space:nowrap;shrink:0;">HSK 1 · Bài 6</strong>
+      <span style="color:#64748b;">·</span>
+      <span id="hsk6VoiceBadge" style="font-size:11px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;">Đang dò giọng...</span>
+    </div>
+
+    <!-- Quick controls: Speed + Settings toggle -->
+    <div style="display:flex;align-items:center;gap:6px;shrink:0;">
+      <select id="hsk6PaceSelect" aria-label="Tốc độ" style="background:#be123c;color:#fff;border:1px solid #fb7185;border-radius:6px;padding:3px 6px;font-size:11px;font-weight:600;cursor:pointer;">
+        <option value="0.65">0.65x</option>
+        <option value="0.82">0.82x</option>
+        <option value="1" selected>1.0x</option>
+        <option value="1.15">1.15x</option>
+      </select>
+      <button type="button" id="hsk6ToggleSettingsBtn" onclick="window.__toggleHsk6Settings()" style="background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;white-space:nowrap;">
+        ⚙️ Giọng ▾
+      </button>
+    </div>
   </div>
-  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-    <label for="hsk6PaceSelect" style="color:#cbd5e1;font-size:12px;">Tốc độ:</label>
-    <select id="hsk6PaceSelect" aria-label="Tốc độ đọc" style="background:#be123c;color:#ffffff;border:1px solid #fb7185;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;">
-      <option value="0.65">0.65x Rất chậm</option>
-      <option value="0.82">0.82x Chậm rõ</option>
-      <option value="1" selected>1.0x Tự nhiên</option>
-      <option value="1.15">1.15x Nhanh</option>
-    </select>
-  </div>
-  <div style="width:100%;font-size:11px;color:#94a3b8;padding-top:4px;border-top:1px solid #1e293b;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-    <span style="color:#fda4af;font-weight:600;">💡 Gợi ý:</span>
-    <span>Gói Google AI miễn phí giới hạn 10 câu mới/ngày. Để nghe chuẩn phát âm bản ngữ & không giới hạn lượt, bạn nên mở trang bằng trình duyệt <strong>Microsoft Edge</strong> (tự nhận giọng Xiaoxiao Natural).</span>
+
+  <!-- Collapsible Drawer for Voice Settings on Mobile -->
+  <div id="hsk6Drawer">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <select id="hsk6EngineMode" aria-label="Nguồn phát âm" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:4px 8px;font-size:12px;">
+          <option value="ai">Giọng AI Bản Ngữ (Online)</option>
+          <option value="browser">Giọng Trình Duyệt (Offline)</option>
+        </select>
+        <select id="hsk6VoiceSelect" aria-label="Chọn giọng" style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:4px 8px;font-size:12px;max-width:220px;"></select>
+      </div>
+      <button type="button" id="hsk6CloseDrawerBtn" onclick="window.__toggleHsk6Settings(false)" style="background:transparent;border:none;color:#94a3b8;font-size:12px;cursor:pointer;padding:2px 6px;">Đóng ✕</button>
+    </div>
+    <div id="hsk6VoiceStatus" style="color:#cbd5e1;font-size:11px;line-height:1.4;"></div>
+    <div id="hsk6TipBanner" style="font-size:11px;color:#94a3b8;line-height:1.4;">
+      <span style="color:#fda4af;font-weight:600;">💡 Gợi ý:</span> Gói Google AI miễn phí giới hạn 10 câu mới/ngày. Để nghe chuẩn phát âm & không giới hạn lượt, khuyên dùng trình duyệt <strong>Microsoft Edge</strong> (tự nhận giọng Xiaoxiao Natural).
+    </div>
   </div>
 </div>
 
@@ -2597,6 +2662,18 @@
     modeSel.value = engineMode;
     sel.innerHTML = '';
 
+    function updateVoiceBadge() {
+      var badge = document.getElementById('hsk6VoiceBadge');
+      if (!badge) return;
+      if (engineMode === 'ai') {
+        badge.textContent = 'AI · ' + aiVoiceName;
+      } else {
+        var voiceSel = document.getElementById('hsk6VoiceSelect');
+        var optText = voiceSel && voiceSel.selectedOptions && voiceSel.selectedOptions[0] ? voiceSel.selectedOptions[0].textContent : '';
+        badge.textContent = optText ? optText.replace('★ ', '').split(' (')[0] : 'Trình duyệt';
+      }
+    }
+
     if (engineMode === 'ai') {
       var aiVoices = [
         ['Kore', 'AI · Kore (Nữ rõ nét)'],
@@ -2611,7 +2688,11 @@
         sel.appendChild(opt);
       });
       sel.value = aiVoiceName;
-      sel.onchange = function() { aiVoiceName = sel.value; };
+      sel.onchange = function() {
+        aiVoiceName = sel.value;
+        updateVoiceBadge();
+      };
+      updateVoiceBadge();
       setStatus('Kết nối máy chủ AI (tự chuyển trình duyệt nếu chưa cấu hình /api/tts)');
       return;
     }
@@ -2627,6 +2708,7 @@
       opt.value = '';
       opt.textContent = 'Mặc định trình duyệt (zh-CN)';
       sel.appendChild(opt);
+      updateVoiceBadge();
       setStatus('Mở bằng Microsoft Edge để dùng giọng Xiaoxiao Natural miễn phí');
       return;
     }
@@ -2642,10 +2724,23 @@
       preferredUri = voices[0].voiceURI;
       sel.value = preferredUri;
     }
-    sel.onchange = function() { preferredUri = sel.value; };
+    sel.onchange = function() {
+      preferredUri = sel.value;
+      updateVoiceBadge();
+    };
+    updateVoiceBadge();
     var hasNatural = voices.some(function(v) { return v.name.toLowerCase().indexOf('natural') >= 0; });
     setStatus(hasNatural ? 'Đang dùng giọng Natural trên trình duyệt' : 'Mẹo: Mở bằng Microsoft Edge để có giọng Xiaoxiao Natural');
   }
+
+  window.__toggleHsk6Settings = function(force) {
+    var d = document.getElementById('hsk6Drawer');
+    if (!d) return;
+    var isOpen = d.classList.contains('open');
+    var next = typeof force === 'boolean' ? force : !isOpen;
+    if (next) d.classList.add('open');
+    else d.classList.remove('open');
+  };
 
   function speakBrowserFallback(spoken) {
     if (!('speechSynthesis' in window)) return;
