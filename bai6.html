@@ -2478,7 +2478,7 @@
 
 <script>
 (function() {
-  var API_ENDPOINT = "https://ais-dev-bddyp3aw6kw5bnng3c3yio-140026002852.asia-east1.run.app/api/tts";
+  var EXTERNAL_API_ENDPOINT = "https://ais-dev-bddyp3aw6kw5bnng3c3yio-140026002852.asia-east1.run.app/api/tts";
   var isFileProtocol = typeof window !== 'undefined' && window.location && window.location.protocol === 'file:';
   var speedRate = 1.0;
   var engineMode = isFileProtocol ? 'browser' : 'ai';
@@ -2487,6 +2487,41 @@
   var speakTimer = null;
   var currentAudio = null;
   var audioCache = {};
+
+  function getCandidateEndpoints() {
+    var list = [];
+    if (!isFileProtocol) {
+      list.push('/api/tts');
+    }
+    if (EXTERNAL_API_ENDPOINT && EXTERNAL_API_ENDPOINT !== (window.location.origin + '/api/tts')) {
+      list.push(EXTERNAL_API_ENDPOINT);
+    }
+    return list;
+  }
+
+  function fetchTtsFromAnyEndpoint(payload) {
+    var endpoints = getCandidateEndpoints();
+    if (!endpoints.length) return Promise.reject(new Error('No endpoint'));
+    var idx = 0;
+    function tryNext() {
+      if (idx >= endpoints.length) return Promise.reject(new Error('All TTS endpoints failed'));
+      var url = endpoints[idx++];
+      return fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function(res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      }).then(function(data) {
+        if (!data || !data.audioBase64) throw new Error('No audio');
+        return data;
+      }).catch(function() {
+        return tryNext();
+      });
+    }
+    return tryNext();
+  }
 
   try {
     var savedRate = parseFloat(localStorage.getItem('hsk6_upgrade_speed') || '1.0');
@@ -2570,7 +2605,7 @@
       });
       sel.value = aiVoiceName;
       sel.onchange = function() { aiVoiceName = sel.value; };
-      setStatus('Kết nối máy chủ AI (tự chuyển trình duyệt nếu offline)');
+      setStatus('Kết nối máy chủ AI (tự chuyển trình duyệt nếu chưa cấu hình /api/tts)');
       return;
     }
 
@@ -2671,17 +2706,8 @@
       return;
     }
 
-    fetch(API_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: spoken, pace: paceParam, voiceName: aiVoiceName })
-    })
-      .then(function(res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
+    fetchTtsFromAnyEndpoint({ text: spoken, pace: paceParam, voiceName: aiVoiceName })
       .then(function(data) {
-        if (!data || !data.audioBase64) throw new Error('No audio');
         var url = 'data:' + (data.mimeType || 'audio/wav') + ';base64,' + data.audioBase64;
         audioCache[cacheKey] = url;
         currentAudio = new Audio(url);
@@ -2690,7 +2716,7 @@
         return currentAudio.play();
       })
       .catch(function() {
-        setStatus('Đang dùng giọng trình duyệt (' + speedRate + 'x · khuyên dùng Microsoft Edge)');
+        setStatus('Đang dùng giọng trình duyệt (' + speedRate + 'x · cần thêm /api/tts trên Netlify để bật AI)');
         speakBrowserFallback(spoken);
       });
   };
