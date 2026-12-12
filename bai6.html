@@ -486,6 +486,10 @@
       <option value="1.15">1.15x Nhanh</option>
     </select>
   </div>
+  <div style="width:100%;font-size:11px;color:#94a3b8;padding-top:4px;border-top:1px solid #1e293b;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+    <span style="color:#fda4af;font-weight:600;">💡 Gợi ý:</span>
+    <span>Gói Google AI miễn phí giới hạn 10 câu mới/ngày. Để nghe chuẩn phát âm bản ngữ & không giới hạn lượt, bạn nên mở trang bằng trình duyệt <strong>Microsoft Edge</strong> (tự nhận giọng Xiaoxiao Natural).</span>
+  </div>
 </div>
 
 
@@ -2511,13 +2515,16 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       }).then(function(res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      }).then(function(data) {
-        if (!data || !data.audioBase64) throw new Error('No audio');
-        return data;
-      }).catch(function() {
-        return tryNext();
+        return res.json().catch(function() { return {}; }).then(function(data) {
+          if (!res.ok) {
+            throw new Error(data && data.error ? data.error : ('HTTP ' + res.status));
+          }
+          if (!data || !data.audioBase64) throw new Error('No audio');
+          return data;
+        });
+      }).catch(function(err) {
+        if (idx < endpoints.length) return tryNext();
+        throw err;
       });
     }
     return tryNext();
@@ -2715,8 +2722,17 @@
         setStatus('AI Bản Ngữ (' + aiVoiceName + ' · ' + speedRate + 'x)');
         return currentAudio.play();
       })
-      .catch(function() {
-        setStatus('Đang dùng giọng trình duyệt (' + speedRate + 'x · cần thêm /api/tts trên Netlify để bật AI)');
+      .catch(function(err) {
+        var msg = err && err.message ? err.message : '';
+        if (msg.indexOf('exceeded your current quota') >= 0 || msg.indexOf('limit: 10') >= 0 || msg.indexOf('429') >= 0) {
+          setStatus('Hết 10 câu AI/ngày (Google Free) · Đang chuyển giọng trình duyệt (Khuyên dùng Microsoft Edge)');
+        } else if (msg.indexOf('API key not valid') >= 0) {
+          setStatus('Lỗi: Khóa GEMINI_API_KEY không hợp lệ · Đang dùng giọng trình duyệt');
+        } else if (msg.indexOf('Missing GEMINI_API_KEY') >= 0) {
+          setStatus('Chưa cấu hình GEMINI_API_KEY trên Netlify · Đang dùng giọng trình duyệt');
+        } else {
+          setStatus('Đang dùng giọng trình duyệt (' + speedRate + 'x · Khuyên dùng Microsoft Edge)');
+        }
         speakBrowserFallback(spoken);
       });
   };
