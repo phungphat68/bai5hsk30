@@ -454,20 +454,44 @@
   #hsk6UpgradeToolbar button {
     font-family: inherit;
   }
+  /* Position Progress Launcher cleanly at bottom-left on ALL screen sizes (PC & mobile) so it never overlaps the top bar */
+  #hsk6ProgressLauncher {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 20px !important;
+    left: 20px !important;
+    right: auto !important;
+    z-index: 940 !important;
+    font-size: 13px !important;
+    padding: 8px 14px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+    transition: transform 0.2s ease !important;
+  }
+  #hsk6ProgressLauncher:hover {
+    transform: translateY(-2px) scale(1.04) !important;
+  }
+  #hsk6Dashboard {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 68px !important;
+    left: 20px !important;
+    right: auto !important;
+    width: min(440px, calc(100vw - 32px)) !important;
+    max-height: min(76vh, 680px) !important;
+    z-index: 945 !important;
+    overflow-y: auto !important;
+  }
   /* Mobile compact layout adjustments (< 820px) */
   @media (max-width: 819px) {
     #hsk6MainBar {
       padding: 0 10px;
     }
     #hsk6ProgressLauncher {
-      top: auto !important;
       bottom: 14px !important;
       left: 10px !important;
-      right: auto !important;
       font-size: 11px !important;
       padding: 7px 11px !important;
-      z-index: 940 !important;
-      border-radius: 20px !important;
     }
     .fab-write {
       bottom: 14px !important;
@@ -477,13 +501,11 @@
       border-radius: 20px !important;
     }
     #hsk6Dashboard {
-      top: auto !important;
       bottom: 58px !important;
       left: 10px !important;
       right: 10px !important;
       width: auto !important;
       max-height: 65vh !important;
-      z-index: 945 !important;
     }
   }
 </style>
