@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HSK 1 - Bài 6: 你的手机号是多少？</title>
+    <title>HSK 1 Bài 6 - Nâng Cấp Phát Âm Chuẩn</title>
     <style>
         :root {
             --primary: #c62828;
@@ -415,8 +415,79 @@
 }
 </style>
 
-</head>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
+
+<style>
+  #hsk6UpgradeToolbar {
+    position: sticky;
+    top: 0;
+    z-index: 950;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid #1e293b;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 13px;
+  }
+  #hsk6UpgradeToolbar select,
+  #hsk6UpgradeToolbar button {
+    font-family: inherit;
+  }
+  /* Move Progress Launcher cleanly above the bottom-right handwriting FAB so it never overlaps the top audio toolbar */
+  #hsk6ProgressLauncher {
+    top: auto !important;
+    bottom: 76px !important;
+    right: 20px !important;
+    z-index: 940 !important;
+  }
+  #hsk6Dashboard {
+    top: auto !important;
+    bottom: 124px !important;
+    right: 20px !important;
+    max-height: 70vh !important;
+    z-index: 945 !important;
+  }
+  @media (max-width: 600px) {
+    #hsk6ProgressLauncher {
+      bottom: 66px !important;
+      right: 14px !important;
+      font-size: 12px !important;
+      padding: 7px 11px !important;
+    }
+    #hsk6Dashboard {
+      bottom: 112px !important;
+      right: 10px !important;
+    }
+  }
+</style>
+<div id="hsk6UpgradeToolbar">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <strong style="color:#fda4af;">Bản nâng cấp phát âm chuẩn</strong>
+    <span style="color:#64748b;">·</span>
+    <select id="hsk6EngineMode" aria-label="Nguồn phát âm" style="background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:5px 8px;font-size:12px;">
+      <option value="ai">Giọng AI Bản Ngữ (Online)</option>
+      <option value="browser">Giọng Trình Duyệt (Offline)</option>
+    </select>
+    <select id="hsk6VoiceSelect" aria-label="Chọn giọng đọc" style="background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:5px 8px;font-size:12px;max-width:250px;"></select>
+    <span id="hsk6VoiceStatus" style="color:#cbd5e1;font-size:11px;"></span>
+  </div>
+  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+    <label for="hsk6PaceSelect" style="color:#cbd5e1;font-size:12px;">Tốc độ:</label>
+    <select id="hsk6PaceSelect" aria-label="Tốc độ đọc" style="background:#be123c;color:#ffffff;border:1px solid #fb7185;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;">
+      <option value="0.65">0.65x Rất chậm</option>
+      <option value="0.82">0.82x Chậm rõ</option>
+      <option value="1" selected>1.0x Tự nhiên</option>
+      <option value="1.15">1.15x Nhanh</option>
+    </select>
+  </div>
+</div>
+
 
     <header class="hsk-panda-header">
     <div class="hero-layout">
@@ -825,7 +896,7 @@
             { id: 30, hanzi: "我们坐出租车去西安饭店。", pinyin: "Wǒmen zuò chūzūchē qù Xī’ān Fàndiàn.", meaning: "Chúng tôi đi taxi đến nhà hàng Tây An (liên động chỉ phương thức).", english: 'We are taking a taxi to Xi’an Restaurant.', slide: 57 },
             { id: 31, hanzi: "我们怎么去？", pinyin: "Wǒmen zěnme qù?", meaning: "Chúng ta đi bằng cách nào?", english: 'How shall we get there?', slide: 58 },
             { id: 32, hanzi: "她怎么去超市？", pinyin: "Tā zěnme qù chāoshì?", meaning: "Cô ấy đi siêu thị bằng cách nào?", english: 'How does she get to the supermarket?', slide: 58 },
-            { id: 33, hanzi: "我的手机号是+86 135××××1160。", pinyin: "Wǒ de shǒujī hàomǎ shì +86 yī sān wǔ ×××× yī yī liù líng.", meaning: "Số điện thoại di động của tôi là…", slide: 9 },
+            { id: 33, hanzi: "我的手机号是+86 135××××1160。", pinyin: "Wǒ de shǒujī hàomǎ shì jiā bā liù, yāo sān wǔ ×××× yāo yāo liù líng.", meaning: "Số điện thoại di động của tôi là…", slide: 9 },
             { id: 34, hanzi: "明天见。", pinyin: "Míngtiān jiàn.", meaning: "Ngày mai gặp nhé.", slide: 17 },
             { id: 35, hanzi: "你家在哪儿？", pinyin: "Nǐ jiā zài nǎr?", meaning: "Nhà bạn ở đâu?", slide: 19 },
             { id: 36, hanzi: "你想吃面条儿吗？", pinyin: "Nǐ xiǎng chī miàntiáor ma?", meaning: "Bạn muốn ăn mì không?", slide: 20 },
@@ -1251,7 +1322,7 @@
             const filteredQuestions = questionsData.filter(q => q.s >= start && q.s <= end).map(q => ({
                 title: q.q,
                 pinyin: "",
-                audio: q.q.split("nghĩa là")[0].replace("Chọn câu liên động chỉ mục đích.", "我想去超市买东西。").replace("Chọn câu liên động chỉ phương thức.", "我们坐出租车去西安饭店。"),
+                audio: ({"想 + động từ biểu thị điều gì?":"我想去超市。","怎么 + động từ dùng để hỏi gì?":"我们怎么去？","哪儿 có nghĩa là gì?":"哪儿","些 có nghĩa gần nhất là gì?":"些","出租车 nghĩa là gì?":"出租车","好吃 là từ loại và nghĩa gì?":"好吃","Câu nào hỏi cách đi đến siêu thị?":"她怎么去超市？"}[q.q] || q.q.split("nghĩa là")[0].replace("Chọn câu liên động chỉ mục đích.", "我想去超市买东西。").replace("Chọn câu liên động chỉ phương thức.", "我们坐出租车去西安饭店。")),
                 options: q.o,
                 ans: q.a,
                 explanation: q.e,
@@ -2404,6 +2475,235 @@
 })();
 </script>
 
+
+<script>
+(function() {
+  var API_ENDPOINT = "https://ais-dev-bddyp3aw6kw5bnng3c3yio-140026002852.asia-east1.run.app/api/tts";
+  var isFileProtocol = typeof window !== 'undefined' && window.location && window.location.protocol === 'file:';
+  var speedRate = 1.0;
+  var engineMode = isFileProtocol ? 'browser' : 'ai';
+  var aiVoiceName = 'Kore';
+  var preferredUri = '';
+  var speakTimer = null;
+  var currentAudio = null;
+  var audioCache = {};
+
+  try {
+    var savedRate = parseFloat(localStorage.getItem('hsk6_upgrade_speed') || '1.0');
+    if (savedRate >= 0.5 && savedRate <= 1.5) speedRate = savedRate;
+    var savedMode = localStorage.getItem('hsk6_upgrade_mode');
+    if (savedMode === 'ai' || savedMode === 'browser') engineMode = savedMode;
+  } catch (e) {}
+
+  var RADICAL_SPOKEN = {
+    '亻': '单人旁，人',
+    '饣': '食字旁，食',
+    '讠': '言字旁，言',
+    '辶': '走之旁',
+    '宀': '宝盖头',
+    '广': '广字旁，广',
+    '阝': '右耳旁',
+    '勹': '包字头，包'
+  };
+  var PHONE_DIGITS = {'0':'零','1':'幺','2':'二','3':'三','4':'四','5':'五','6':'六','7':'七','8':'八','9':'九'};
+
+  window.__normalizeHsk6Speech = function(raw) {
+    var text = String(raw || '').trim();
+    if (!text) return '';
+    if (RADICAL_SPOKEN[text]) return RADICAL_SPOKEN[text];
+    if (/[+＋]?\d{2,}|[×xX]{2,}/.test(text)) {
+      text = text
+        .replace(/[+＋]86/g, '加八六，')
+        .replace(/[×xX]+/g, '，')
+        .replace(/\d+/g, function(d) {
+          return d.split('').map(function(ch) { return PHONE_DIGITS[ch] || ch; }).join('');
+        });
+    }
+    if (/[\u3400-\u9fff]/.test(text) && /[a-zA-ZÀ-ỹ]/.test(text)) {
+      var m = text.match(/[\u3400-\u9fff0-9，。！？、；：“”‘’（）\s]+/g);
+      if (m) text = m.join(' ').replace(/\s+/g, ' ').trim();
+    }
+    return text;
+  };
+
+  function rankVoice(v) {
+    var lang = (v.lang || '').toLowerCase();
+    var name = (v.name || '').toLowerCase();
+    var score = 0;
+    if (lang === 'zh-cn' || lang === 'zh_cn' || lang.indexOf('cmn-hans') >= 0) score += 60;
+    else if (lang.indexOf('zh-tw') === 0) score += 15;
+    else if (lang.indexOf('zh-hk') === 0 || name.indexOf('cantonese') >= 0 || name.indexOf('yue') >= 0) score -= 100;
+    if (name.indexOf('natural') >= 0) score += 50;
+    if (name.indexOf('online') >= 0) score += 25;
+    if (name.indexOf('xiaoxiao') >= 0 || name.indexOf('yunxi') >= 0 || name.indexOf('xiaoyi') >= 0) score += 35;
+    if (name.indexOf('google') >= 0 && name.indexOf('普通话') >= 0) score += 45;
+    if (name.indexOf('tingting') >= 0 || name.indexOf('ting-ting') >= 0) score += 35;
+    if (name.indexOf('espeak') >= 0) score -= 50;
+    return score;
+  }
+
+  function setStatus(msg) {
+    var el = document.getElementById('hsk6VoiceStatus');
+    if (el) el.textContent = msg || '';
+  }
+
+  function populateVoices() {
+    var sel = document.getElementById('hsk6VoiceSelect');
+    var modeSel = document.getElementById('hsk6EngineMode');
+    if (!sel || !modeSel) return;
+
+    modeSel.value = engineMode;
+    sel.innerHTML = '';
+
+    if (engineMode === 'ai') {
+      var aiVoices = [
+        ['Kore', 'AI · Kore (Nữ rõ nét)'],
+        ['Zephyr', 'AI · Zephyr (Nữ nhẹ nhàng)'],
+        ['Puck', 'AI · Puck (Nam tự nhiên)'],
+        ['Charon', 'AI · Charon (Nam trầm chuẩn)']
+      ];
+      aiVoices.forEach(function(item) {
+        var opt = document.createElement('option');
+        opt.value = item[0];
+        opt.textContent = item[1];
+        sel.appendChild(opt);
+      });
+      sel.value = aiVoiceName;
+      sel.onchange = function() { aiVoiceName = sel.value; };
+      setStatus('Kết nối máy chủ AI (tự chuyển trình duyệt nếu offline)');
+      return;
+    }
+
+    if (!('speechSynthesis' in window)) return;
+    var voices = window.speechSynthesis.getVoices().filter(function(v) {
+      var l = (v.lang || '').toLowerCase();
+      return l.indexOf('zh') === 0 || l.indexOf('cmn') >= 0;
+    }).sort(function(a, b) { return rankVoice(b) - rankVoice(a); });
+
+    if (!voices.length) {
+      var opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = 'Mặc định trình duyệt (zh-CN)';
+      sel.appendChild(opt);
+      setStatus('Mở bằng Microsoft Edge để dùng giọng Xiaoxiao Natural miễn phí');
+      return;
+    }
+    voices.forEach(function(v, idx) {
+      var opt = document.createElement('option');
+      opt.value = v.voiceURI;
+      opt.textContent = (idx === 0 ? '★ ' : '') + v.name + ' (' + v.lang + ')';
+      sel.appendChild(opt);
+    });
+    if (preferredUri && voices.some(function(v) { return v.voiceURI === preferredUri; })) {
+      sel.value = preferredUri;
+    } else {
+      preferredUri = voices[0].voiceURI;
+      sel.value = preferredUri;
+    }
+    sel.onchange = function() { preferredUri = sel.value; };
+    var hasNatural = voices.some(function(v) { return v.name.toLowerCase().indexOf('natural') >= 0; });
+    setStatus(hasNatural ? 'Đang dùng giọng Natural trên trình duyệt' : 'Mẹo: Mở bằng Microsoft Edge để có giọng Xiaoxiao Natural');
+  }
+
+  function speakBrowserFallback(spoken) {
+    if (!('speechSynthesis' in window)) return;
+    if (speakTimer) clearTimeout(speakTimer);
+    window.speechSynthesis.cancel();
+    speakTimer = setTimeout(function() {
+      window.speechSynthesis.resume();
+      var utter = new SpeechSynthesisUtterance(spoken);
+      var voices = window.speechSynthesis.getVoices();
+      var chosen = voices.find(function(v) { return v.voiceURI === preferredUri; })
+        || voices.filter(function(v) { return (v.lang || '').toLowerCase().indexOf('zh') === 0; }).sort(function(a, b) { return rankVoice(b) - rankVoice(a); })[0];
+      if (chosen) {
+        utter.voice = chosen;
+        utter.lang = chosen.lang;
+      } else {
+        utter.lang = 'zh-CN';
+      }
+      utter.rate = speedRate;
+      utter.pitch = 1.0;
+      window.speechSynthesis.speak(utter);
+    }, 45);
+  }
+
+  var paceSel = document.getElementById('hsk6PaceSelect');
+  if (paceSel) {
+    paceSel.value = String(speedRate);
+    paceSel.addEventListener('change', function() {
+      var nextVal = parseFloat(paceSel.value);
+      speedRate = (nextVal >= 0.5 && nextVal <= 1.5) ? nextVal : 1.0;
+      if (currentAudio) currentAudio.playbackRate = speedRate;
+      try { localStorage.setItem('hsk6_upgrade_speed', String(speedRate)); } catch (e) {}
+    });
+  }
+
+  var modeSel = document.getElementById('hsk6EngineMode');
+  if (modeSel) {
+    modeSel.addEventListener('change', function() {
+      engineMode = modeSel.value === 'browser' ? 'browser' : 'ai';
+      try { localStorage.setItem('hsk6_upgrade_mode', engineMode); } catch (e) {}
+      populateVoices();
+    });
+  }
+
+  window.speak = function(text) {
+    if (typeof window.isMuted !== 'undefined' && window.isMuted) return;
+    var spoken = window.__normalizeHsk6Speech(text);
+    if (!spoken) return;
+
+    if (currentAudio) {
+      currentAudio.pause();
+      currentAudio = null;
+    }
+
+    if (engineMode !== 'ai') {
+      speakBrowserFallback(spoken);
+      return;
+    }
+
+    var paceParam = speedRate < 0.9 ? 'slow' : 'normal';
+    var cacheKey = aiVoiceName + '|' + paceParam + '|' + spoken;
+    if (audioCache[cacheKey]) {
+      currentAudio = new Audio(audioCache[cacheKey]);
+      currentAudio.playbackRate = speedRate;
+      currentAudio.play().catch(function() { speakBrowserFallback(spoken); });
+      return;
+    }
+
+    fetch(API_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: spoken, pace: paceParam, voiceName: aiVoiceName })
+    })
+      .then(function(res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function(data) {
+        if (!data || !data.audioBase64) throw new Error('No audio');
+        var url = 'data:' + (data.mimeType || 'audio/wav') + ';base64,' + data.audioBase64;
+        audioCache[cacheKey] = url;
+        currentAudio = new Audio(url);
+        currentAudio.playbackRate = speedRate;
+        setStatus('AI Bản Ngữ (' + aiVoiceName + ' · ' + speedRate + 'x)');
+        return currentAudio.play();
+      })
+      .catch(function() {
+        setStatus('Đang dùng giọng trình duyệt (' + speedRate + 'x · khuyên dùng Microsoft Edge)');
+        speakBrowserFallback(spoken);
+      });
+  };
+
+  populateVoices();
+  if ('speechSynthesis' in window && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+    window.speechSynthesis.onvoiceschanged = function() {
+      if (engineMode === 'browser') populateVoices();
+    };
+  }
+})();
+</script>
+
 </body>
 </html>
 
@@ -2443,11 +2743,11 @@
  ];
  const $=id=>document.getElementById(id); let active=[],idx=0,score=0,mode='meaning',locked=false;
  function render(){ $('bai6FamilyGrid').innerHTML=groups.map((g,i)=>`<button class="bai6-family-card" onclick="bai6ShowFamily(${i})"><h4>${g.title}</h4><p>${g.desc}</p><div class="bai6-family-chips">${g.words.slice(0,6).map(w=>`<span>${w[0]}</span>`).join('')}</div><small style="display:block;margin-top:9px;color:#376a9c">${g.words.length} mục · Xem nhóm ↗</small></button>`).join(''); }
- window.bai6ShowFamily=i=>{const g=groups[i];$('bai6FamilyTitle').textContent=g.title;$('bai6FamilyBody').innerHTML=`<p style="color:#667085;margin-bottom:10px">${g.desc}</p>`+g.words.map(w=>`<div class="bai6-family-word"><div><strong>${w[0]}</strong><small>${w[1]} · ${w[2]}</small></div><button class="audio-icon" onclick="speak('${w[0]}')">🔊 Nghe</button><button type="button" class="hanzii-audio-btn" onclick="openHanziiLookup('${w[0]}')">漢 Hanzii</button><button type="button" class="hanzii-audio-btn" onclick="openHanziiLookup('${w[0]}')">漢 Hanzii</button></div>`).join('');$('bai6FamilyModal').classList.add('open');document.body.style.overflow='hidden'};
+ window.bai6ShowFamily=i=>{const g=groups[i];$('bai6FamilyTitle').textContent=g.title;$('bai6FamilyBody').innerHTML=`<p style="color:#667085;margin-bottom:10px">${g.desc}</p>`+g.words.map(w=>`<div class="bai6-family-word"><div><strong>${w[0]}</strong><small>${w[1]} · ${w[2]}</small></div><button class="audio-icon" onclick="speak('${w[0]}')">🔊 Nghe</button><button type="button" class="hanzii-audio-btn" onclick="openHanziiLookup('${w[0]}')">漢 Hanzii</button></div>`).join('');$('bai6FamilyModal').classList.add('open');document.body.style.overflow='hidden'};
  window.bai6OpenFamilyPractice=()=>{$('bai6FamilyTitle').textContent='🎯 Ôn tương tác Gia đình từ';$('bai6FamilyBody').innerHTML=`<p style="color:#667085;margin-bottom:12px">Chọn cách luyện nhận diện từ và cụm từ.</p><button class="bai6-practice-choice" onclick="bai6StartPractice('meaning')">1. Chữ Hán → Nghĩa</button><button class="bai6-practice-choice" onclick="bai6StartPractice('pinyin')">2. Chữ Hán → Pinyin</button><button class="bai6-practice-choice" onclick="bai6StartPractice('audio')">3. Nghe phát âm → Chọn chữ Hán</button>`;$('bai6FamilyModal').classList.add('open');document.body.style.overflow='hidden'};
  window.bai6CloseFamily=()=>{$('bai6FamilyModal').classList.remove('open');document.body.style.overflow=''};
  window.bai6StartPractice=m=>{mode=m;active=groups.flatMap(g=>g.words).filter((w,i,a)=>a.findIndex(x=>x[0]===w[0])===i).sort(()=>Math.random()-.5).slice(0,10);idx=0;score=0;question()};
- function question(){locked=false;if(idx>=active.length){$('bai6FamilyBody').innerHTML=`<h3>Hoàn thành lượt ôn!</h3><p style="margin:10px 0">Kết quả: <strong>${score}/${active.length}</strong> câu đúng.</p><button class="btn" onclick="bai6OpenFamilyPractice()">Ôn lại</button>`;return}const w=active[idx],all=groups.flatMap(g=>g.words).filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i);let distract=all.filter(x=>x[0]!==w[0]).sort(()=>Math.random()-.5).slice(0,3);let opts=[w,...distract].sort(()=>Math.random()-.5);let prompt=mode==='meaning'?`Chọn nghĩa đúng của <strong>${w[0]}</strong>`:mode==='pinyin'?`Chọn Pinyin đúng của <strong>${w[0]}</strong>`:`Nghe phát âm và chọn chữ Hán`;let labels=opts.map(x=>mode==='meaning'?x[2]:mode==='pinyin'?x[1]:x[0]);$('bai6FamilyBody').innerHTML=`<div style="display:flex;justify-content:space-between;color:#667085;margin-bottom:12px"><span>Câu ${idx+1}/${active.length}</span><span>Đúng: ${score}</span></div><h3 style="text-align:center;margin:18px 0;font-size:1.35rem">${prompt}</h3>${mode==='audio'?`<div style="text-align:center;margin:12px"><button class="btn" onclick="speak('${w[0]}')">🔊 Nghe lại</button><button type="button" class="hanzii-audio-btn" onclick="openHanziiLookup('${w[0]}')">漢 Hanzii</button><button type="button" class="hanzii-audio-btn" onclick="openHanziiLookup('${w[0]}')">漢 Hanzii</button></div>`:''}${opts.map((x,i)=>`<button class="bai6-practice-option" onclick="bai6Answer(${i},'${w[0]}','${opts.map(z=>z[0]).indexOf(w[0])}')">${String.fromCharCode(65+i)}. ${labels[i]}</button>`).join('')}<div id="bai6FamilyFeedback" style="margin-top:12px;font-weight:600"></div><button id="bai6FamilyNext" class="btn" style="display:none;margin-top:12px" onclick="bai6Next()">Câu tiếp theo →</button>`; }
+ function question(){locked=false;if(idx>=active.length){$('bai6FamilyBody').innerHTML=`<h3>Hoàn thành lượt ôn!</h3><p style="margin:10px 0">Kết quả: <strong>${score}/${active.length}</strong> câu đúng.</p><button class="btn" onclick="bai6OpenFamilyPractice()">Ôn lại</button>`;return}const w=active[idx],all=groups.flatMap(g=>g.words).filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i);let distract=all.filter(x=>x[0]!==w[0]).sort(()=>Math.random()-.5).slice(0,3);let opts=[w,...distract].sort(()=>Math.random()-.5);let prompt=mode==='meaning'?`Chọn nghĩa đúng của <strong>${w[0]}</strong>`:mode==='pinyin'?`Chọn Pinyin đúng của <strong>${w[0]}</strong>`:`Nghe phát âm và chọn chữ Hán`;let labels=opts.map(x=>mode==='meaning'?x[2]:mode==='pinyin'?x[1]:x[0]);$('bai6FamilyBody').innerHTML=`<div style="display:flex;justify-content:space-between;color:#667085;margin-bottom:12px"><span>Câu ${idx+1}/${active.length}</span><span>Đúng: ${score}</span></div><h3 style="text-align:center;margin:18px 0;font-size:1.35rem">${prompt}</h3>${mode==='audio'?`<div style="text-align:center;margin:12px"><button class="btn" onclick="speak('${w[0]}')">🔊 Nghe lại</button><button type="button" class="hanzii-audio-btn" onclick="openHanziiLookup('${w[0]}')">漢 Hanzii</button></div>`:''}${opts.map((x,i)=>`<button class="bai6-practice-option" onclick="bai6Answer(${i},'${w[0]}','${opts.map(z=>z[0]).indexOf(w[0])}')">${String.fromCharCode(65+i)}. ${labels[i]}</button>`).join('')}<div id="bai6FamilyFeedback" style="margin-top:12px;font-weight:600"></div><button id="bai6FamilyNext" class="btn" style="display:none;margin-top:12px" onclick="bai6Next()">Câu tiếp theo →</button>`; }
  window.bai6Answer=(chosen,correctHanzi,correctIndex)=>{if(locked)return;locked=true;let ok=String(chosen)===String(correctIndex);if(ok)score++;document.querySelectorAll('#bai6FamilyBody .bai6-practice-option').forEach((b,i)=>{b.disabled=true;if(i===Number(correctIndex))b.classList.add('good');else if(i===chosen)b.classList.add('bad')});$('bai6FamilyFeedback').textContent=ok?'✅ Chính xác!':'❌ Chưa đúng. Đáp án: '+(mode==='meaning'?active[idx][2]:mode==='pinyin'?active[idx][1]:correctHanzi);$('bai6FamilyNext').style.display='inline-block'};
  window.bai6Next=()=>{idx++;question()};
  $('bai6FamilyModal').addEventListener('click',e=>{if(e.target===$('bai6FamilyModal'))bai6CloseFamily()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('bai6FamilyModal').classList.contains('open'))bai6CloseFamily()});render();
